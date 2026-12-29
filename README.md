@@ -67,3 +67,13 @@ Exemplos públicos de desenvolvimento, banco de dados e sistemas que compõem mi
 Aprofundando conhecimentos em administração Linux, virtualização, automação e monitoramento. O objetivo é documentar práticas de infraestrutura de forma clara, reproduzível e segura.
 
 **Aberto a oportunidades em infraestrutura, redes, suporte de TI e projetos sob demanda.**
+
+## Contribuições em movimento
+
+Calendário animado gerado a partir das contribuições do meu perfil, atualizado diariamente.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake.svg">
+  <img alt="Animação de cobrinha percorrendo o calendário real de contribuições" src="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake.svg">
+</picture>
