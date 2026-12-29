@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="146" viewBox="0 0 760 146" role="img" aria-label="PN Tecnologia — Infraestrutura, redes e Linux">
+<title>PN Tecnologia — infraestrutura, redes e Linux</title>
+<style>
+  .orbit{transform-origin:73px 73px;animation:orbit 3.2s linear infinite}
+  .typing{animation:typing 7s steps(30,end) infinite}
+  .cursor{animation:cursor 1.1s steps(2,end) infinite}
+  .stream{stroke-dasharray:80 640;animation:stream 2.7s linear infinite}
+  .stream2{animation-delay:-1.35s}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes typing{0%,5%{width:0}45%,88%{width:550px}100%{width:0}}
+  @keyframes cursor{50%{opacity:.2}}
+  @keyframes stream{from{stroke-dashoffset:680}to{stroke-dashoffset:-80}}
+  @media (prefers-reduced-motion:reduce){.orbit,.typing,.cursor,.stream{animation:none}.typing{width:550px}.cursor{opacity:0}}
+</style>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10233A"/><stop offset="1" stop-color="#0B192D"/></linearGradient>
+  <clipPath id="reveal"><rect class="typing" x="202" y="62" width="550" height="39"/></clipPath>
+</defs>
+<rect x="1" y="1" width="758" height="144" rx="13" fill="url(#bg)" stroke="#36536B" stroke-width="2"/>
+<circle cx="73" cy="73" r="54" fill="#0B192D" stroke="#355A70" stroke-width="2"/>
+<circle class="orbit" cx="73" cy="73" r="54" fill="none" stroke="#66F6E0" stroke-width="5" stroke-linecap="round" stroke-dasharray="83 256"/>
+<g transform="translate(17 17) scale(.22)">
+<path d="M115 330V182h84q56 0 56 48t-56 48h-44" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270 330V182l112 148V182" fill="none" stroke="#52DED0" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M115 362H160L181 383H240M382 150H340L319 129H272" fill="none" stroke="#52DED0" stroke-width="7" stroke-linecap="round"/>
+<circle cx="115" cy="362" r="9" fill="#52DED0"/><circle cx="382" cy="150" r="9" fill="#52DED0"/>
+</g>
+<path d="M148 25V121" stroke="#2B455B" stroke-width="1.5"/>
+<text x="176" y="43" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#B7CBDC">PN TECNOLOGIA</text>
+<text x="176" y="91" font-family="monospace" font-size="27" font-weight="700" fill="#52DED0">&gt;</text>
+<text x="202" y="91" font-family="monospace" font-size="27" font-weight="700" fill="#F1F7FD" clip-path="url(#reveal)">Infraestrutura · Redes · Linux</text>
+<rect class="cursor" x="710" y="69" width="11" height="25" rx="1" fill="#52DED0"/>
+<path d="M176 119H380L391 109H474L485 119H728" fill="none" stroke="#345469" stroke-width="2.5" stroke-linecap="round"/>
+<path class="stream" d="M176 119H380L391 109H474L485 119H728" fill="none" stroke="#6EF9DE" stroke-width="4" stroke-linecap="round"/>
+<path class="stream stream2" d="M176 119H380L391 109H474L485 119H728" fill="none" stroke="#D0FFF6" stroke-width="3" stroke-linecap="round"/>
+</svg>
