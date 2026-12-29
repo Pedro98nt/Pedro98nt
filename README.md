@@ -1,38 +1,69 @@
+<p align="left">
+  <img src="assets/pn-tecnologia.png" width="104" alt="PN Tecnologia">
+</p>
 
-# Ola! Eu sou o Pedro Soares 🤙
+# Pedro Neto | Analista de TI
 
+**Infraestrutura de TI · Redes de computadores · Suporte técnico**
 
-[![Portifolio de Desenvolvimento](https://img.shields.io/website-up-down-green-red/http/monip.org.svg)](https://www.gitshowcase.com/pedro98nt)
- [![Instagran](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pedrosc98neto/)
- [![Linkedin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pedro-soares-019a8a193/)
- [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](E-mail:pedrodev98@gmail.com)
+Atuo em tecnologia com foco em disponibilidade, segurança e continuidade de serviços. Tenho experiência em suporte a usuários, diagnóstico de conectividade, investigação de incidentes e documentação técnica.
 
+📍 Goiânia, GO, Brasil
 
+[Portfólio PN Tecnologia (versão de teste)](https://pedro98nt.github.io/pn-tecnologia/) · [LinkedIn](https://www.linkedin.com/in/pedro-soares-019a8a193/) · [Contato profissional](mailto:pedrodev98@gmail.com)
 
-![Pedro Soares GitHub stats](https://github-readme-stats.vercel.app/api?username=Pedro98nt&show_icons=true&theme=synthwave)
+## Competências técnicas
 
+| Área | Tecnologias e práticas |
+| --- | --- |
+| **Infraestrutura e redes** | TCP/IP, DNS, DHCP, VPN, FortiGate, Windows Server e Linux |
+| **Suporte e operações** | Service Desk, troubleshooting, registro de chamados e documentação |
+| **Monitoramento e ambientes de estudo** | Zabbix, Grafana, Hyper-V e Docker |
+| **Dados e desenvolvimento** | SQL, PostgreSQL, SQL Server, Java, JavaScript e Python |
 
-# Tecnologia 
+## Certificações e formação contínua
 
-<div style="display:inline-block"><br/>
-<img  align="center" alt="html5"  src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-<img  align="center" alt="Css"  src="https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white" />
-<img  align="center" alt="javascript"  src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-<img  align="center" alt="Python"  src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img  align="center" alt="Java"  src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white" />
-<img  align="center" alt="Mysql"  src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white" />
-<img  align="center" alt="PostgreSQL"  src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://www.credly.com/badges/3a34174d-82ff-4404-a39c-7e82a51d9f80/linked_in_profile">
+        <img src="assets/google-it-support.png" width="120" alt="Selo de conclusão Google IT Support">
+      </a>
+      <br><strong>Google IT Support</strong><br>
+      Certificado profissional · Coursera<br>
+      <a href="https://www.credly.com/badges/3a34174d-82ff-4404-a39c-7e82a51d9f80/linked_in_profile">Ver credencial</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://www.certificacaolinux.com.br/certificado/3065877920/1915801644/">
+        <img src="assets/linux-essentials.png" width="100" alt="Selo de conclusão do curso Certificação Linux">
+      </a>
+      <br><strong>Linux Essentials</strong><br>
+      Curso concluído · 22 horas<br>
+      <a href="https://www.certificacaolinux.com.br/certificado/3065877920/1915801644/">Ver certificado</a>
+    </td>
+  </tr>
+</table>
 
-</div><br /> <br />
+- **Fing IT Professional** — certificado de fundamentos e ferramentas de TI.
+- **Alura** — [Formação Começando com Linux](https://cursos.alura.com.br/degree/certificate/1528a0fe-8a10-4638-8e2c-73f6bbf612d5) e estudos contínuos em Docker.
 
+## Projetos selecionados
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Pedro98nt&layout=compact)](https://github.com/anuraghazra/github-readme-stats)
+Exemplos públicos de desenvolvimento, banco de dados e sistemas que compõem minha trajetória de aprendizado e prática.
 
-## Apaixonado por tecnologia 
+| Projeto | Descrição | Tecnologias |
+| --- | --- | --- |
+| [Gestão de ordens de serviço](https://github.com/Pedro98nt/work-order-management.) | Sistema de gestão de ordens de serviço, com interfaces web | Java, PrimeFaces |
+| [Innkasa](https://github.com/Pedro98nt/Projeto-Innkasa-Back-Front) | Integração de aplicação web, rotas e banco de dados | Node.js, HTML, PostgreSQL |
+| [Tasks](https://github.com/Pedro98nt/ReactNative-Tasks) | Aplicativo de organização de tarefas | React Native, JavaScript |
+| [Tasks Backend](https://github.com/Pedro98nt/ReactNative-tasks-back) | API de apoio ao aplicativo de tarefas | Node.js, Express, PostgreSQL |
+| [Projeto JPA](https://github.com/Pedro98nt/Projeto-JPA) | Estudos de persistência e modelagem de entidades | Java, JPA |
+| [Stored Functions](https://github.com/Pedro98nt/Stored-Function-) | Exercícios de funções em banco de dados | PostgreSQL, PL/pgSQL |
 
+> Os repositórios são exemplos e estudos; não representam ambientes de clientes ou sistemas em produção.
 
+## Em evolução
 
+Aprofundando conhecimentos em administração Linux, virtualização, automação e monitoramento. O objetivo é documentar práticas de infraestrutura de forma clara, reproduzível e segura.
 
-
-
-
+**Aberto a oportunidades em infraestrutura, redes, suporte de TI e projetos sob demanda.**
