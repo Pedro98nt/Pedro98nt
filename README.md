@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="assets/pn-tecnologia.png" width="104" alt="PN Tecnologia">
+  <img src="assets/pn-tecnologia-animada.svg" width="136" alt="PN Tecnologia — logo com animação suave de circuitos">
 </p>
 
 # Pedro Neto | Analista de TI

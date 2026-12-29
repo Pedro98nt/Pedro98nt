@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PN Tecnologia">
+  <title>PN Tecnologia – circuitos em movimento</title>
+  <style>
+    .pulse-ring{transform-origin:256px 256px;animation:ring-pulse 3.6s ease-out infinite}
+    .signal{stroke-dasharray:36 210;animation:signal-flow 2.8s linear infinite}
+    .signal.reverse{animation-direction:reverse;animation-delay:-1.4s}
+    .node{animation:node-pulse 3.6s ease-in-out infinite}
+    .node.delay{animation-delay:1.8s}
+    @keyframes ring-pulse{0%,100%{transform:scale(1);opacity:.15}50%{transform:scale(1.075);opacity:.7}}
+    @keyframes signal-flow{from{stroke-dashoffset:234}to{stroke-dashoffset:0}}
+    @keyframes node-pulse{0%,100%{opacity:.28}50%{opacity:.8}}
+    @media(prefers-reduced-motion:reduce){.pulse-ring,.signal,.node{animation:none}.pulse-ring,.node{opacity:.2}.signal{opacity:.55}}
+  </style>
+
+  <rect width="512" height="512" rx="0" fill="#0B192D"/>
+  <circle cx="256" cy="256" r="198" stroke="#233E55" stroke-width="2" fill="none"/>
+  <path d="M115 330V182h84q56 0 56 48t-56 48h-44" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M270 330V182l112 148V182" fill="none" stroke="#52DED0" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#52DED0">
+    <circle cx="115" cy="362" r="8"/><circle cx="382" cy="150" r="8"/>
+  </g>
+  <path d="M115 362H160L181 383H240M382 150H340L319 129H272" fill="none" stroke="#52DED0" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+  <circle class="pulse-ring" cx="256" cy="256" r="198" fill="none" stroke="#52DED0" stroke-width="5" opacity=".4"/>
+  <g fill="none" stroke="#B5FFF2" stroke-width="6" stroke-linecap="round">
+    <path class="signal" d="M115 362H160L181 383H240"/>
+    <path class="signal reverse" d="M382 150H340L319 129H272"/>
+  </g>
+  <g fill="none" stroke="#52DED0" stroke-width="3">
+    <circle class="node" cx="115" cy="362" r="15"/>
+    <circle class="node delay" cx="382" cy="150" r="15"/>
+  </g>
+</svg>
