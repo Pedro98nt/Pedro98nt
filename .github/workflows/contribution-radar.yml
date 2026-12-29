@@ -1,0 +1,76 @@
+name: Atualizar radar de contribuições
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contribution-radar.yml'
+      - 'scripts/contribution_radar.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-radar
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar calendário público e gerar radar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api graphql -f login=Pedro98nt -f query='query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}' > calendar.json
+          gh api "repos/$REPO/contents/scripts/contribution_radar.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > contribution_radar.py
+          python3 contribution_radar.py calendar.json dist
+      - name: Salvar arquivos gerados
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contribution-radar
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Obter animações
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: contribution-radar
+          path: dist
+      - name: Publicar somente as imagens em branch dedicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          branch=contribution-animation
+          if ! gh api "repos/$REPO/git/ref/heads/$branch" --silent 2>/dev/null; then
+            gh api --method POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          for file in contribution-radar-light.svg contribution-radar-dark.svg; do
+            test -s "dist/$file"
+            content=$(base64 -w0 "dist/$file")
+            old_sha=$(gh api "repos/$REPO/contents/$file?ref=$branch" --jq '.sha' 2>/dev/null || true)
+            new_sha=$(git hash-object "dist/$file")
+            if [ "$old_sha" = "$new_sha" ]; then
+              continue
+            fi
+            args=(-f message="Atualizar radar de contribuições" -f branch="$branch" -f content="$content")
+            if [ -n "$old_sha" ]; then
+              args+=(-f sha="$old_sha")
+            fi
+            gh api --method PUT "repos/$REPO/contents/$file" "${args[@]}" --silent
+          done
