@@ -68,12 +68,12 @@ Aprofundando conhecimentos em administração Linux, virtualização, automaçã
 
 **Aberto a oportunidades em infraestrutura, redes, suporte de TI e projetos sob demanda.**
 
-## Contribuições em movimento
+## Radar de contribuições | PN Tecnologia
 
-Calendário animado gerado a partir das contribuições do meu perfil, atualizado diariamente.
+Visualização exclusiva das contribuições reais do meu perfil, com varredura de rede inspirada em monitoramento de infraestrutura. Atualização diária automática.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake.svg">
-  <img alt="Animação de cobrinha percorrendo o calendário real de contribuições" src="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/github-snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-light.svg">
+  <img alt="Radar animado do calendário real de contribuições do GitHub" src="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-light.svg">
 </picture>
