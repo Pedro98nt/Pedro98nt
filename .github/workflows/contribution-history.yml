@@ -1,0 +1,44 @@
+name: Atualizar histórico anual público
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contribution-history.yml'
+      - 'scripts/contribution_history.py'
+permissions:
+  contents: write
+concurrency:
+  group: contribution-history
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Gerar histórico anual de contribuições
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/contents/scripts/contribution_history.py?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > contribution_history.py
+          python3 contribution_history.py
+          branch=contribution-animation
+          if ! gh api "repos/$REPO/git/ref/heads/$branch" --silent 2>/dev/null; then
+            gh api --method POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          old_sha=$(gh api "repos/$REPO/contents/contribution-history.json?ref=$branch" --jq '.sha' 2>/dev/null || true)
+          python3 - "$branch" "$old_sha" <<'PY' > payload.json
+          import json, sys, base64
+          from pathlib import Path
+          branch, old_sha = sys.argv[1:]
+          payload = {"message": "Atualizar histórico público de contribuições", "branch": branch,
+                     "content": base64.b64encode(Path("contribution-history.json").read_bytes()).decode("ascii")}
+          if old_sha:
+              payload["sha"] = old_sha
+          print(json.dumps(payload))
+          PY
+          gh api --method PUT "repos/$REPO/contents/contribution-history.json" --input payload.json --silent
