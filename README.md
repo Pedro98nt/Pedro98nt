@@ -68,12 +68,12 @@ Aprofundando conhecimentos em administração Linux, virtualização, automaçã
 
 **Aberto a oportunidades em infraestrutura, redes, suporte de TI e projetos sob demanda.**
 
-## Radar de contribuições | PN Tecnologia
+## Contribuições em movimento | Pac-Man
 
-Visualização exclusiva das contribuições reais do meu perfil, com varredura de rede inspirada em monitoramento de infraestrutura. Atualização diária automática.
+Pac-Man percorre o calendário das minhas contribuições reais no GitHub. Atualização diária automática.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-light.svg">
-  <img alt="Radar animado do calendário real de contribuições do GitHub" src="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/contribution-radar-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/pacman-contribution-graph.svg">
+  <img alt="Pac-Man animado percorrendo o calendário real de contribuições do GitHub" src="https://raw.githubusercontent.com/Pedro98nt/Pedro98nt/contribution-animation/pacman-contribution-graph.svg">
 </picture>

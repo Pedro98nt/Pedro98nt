@@ -1,13 +1,6 @@
-name: Atualizar radar de contribuições
+name: Radar de contribuições (manual)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 6 * * *'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/contribution-radar.yml'
-      - 'scripts/contribution_radar.py'
 
 permissions:
   contents: read
