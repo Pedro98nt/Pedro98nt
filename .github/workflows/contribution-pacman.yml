@@ -1,0 +1,91 @@
+name: Atualizar Pac-Man de contribuições
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contribution-pacman.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-pacman
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Gerar Pac-Man baseado nas contribuições
+        uses: abozanona/pacman-contribution-graph@d258e3fb01511c1ff4fe6418408ede37b2ad4935 # v5.0.0
+        with:
+          github_user_name: Pedro98nt
+          games: pacman
+          player_style: opportunistic
+      - name: Validar os dois SVGs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          for name in ("pacman-contribution-graph.svg", "pacman-contribution-graph-dark.svg"):
+              path = Path("dist") / name
+              svg = path.read_text(encoding="utf-8")
+              root = ET.fromstring(svg)
+              assert root.tag == "{http://www.w3.org/2000/svg}svg", name
+              assert "@keyframes" in svg or "<animate" in svg, name
+              assert not any(el.tag.rsplit("}", 1)[-1] == "script" for el in root.iter()), name
+              print(f"{name}: {path.stat().st_size} bytes, SVG animado válido")
+          PY
+      - name: Salvar arquivos gerados
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contribution-pacman
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Obter animações
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: contribution-pacman
+          path: dist
+      - name: Publicar somente as imagens em branch dedicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          branch=contribution-animation
+          if ! gh api "repos/$REPO/git/ref/heads/$branch" --silent 2>/dev/null; then
+            gh api --method POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$GITHUB_SHA" --silent
+          fi
+          for file in pacman-contribution-graph.svg pacman-contribution-graph-dark.svg; do
+            test -s "dist/$file"
+            old_sha=$(gh api "repos/$REPO/contents/$file?ref=$branch" --jq '.sha' 2>/dev/null || true)
+            new_sha=$(git hash-object "dist/$file")
+            if [ "$old_sha" = "$new_sha" ]; then
+              continue
+            fi
+            python3 - "$file" "$branch" "$old_sha" <<'PY' > payload.json
+          import sys, json, base64
+          from pathlib import Path
+          name, branch, old_sha = sys.argv[1:]
+          payload = {"message": "Atualizar Pac-Man de contribuições", "branch": branch,
+                     "content": base64.b64encode((Path("dist") / name).read_bytes()).decode("ascii")}
+          if old_sha:
+              payload["sha"] = old_sha
+          print(json.dumps(payload))
+          PY
+            gh api --method PUT "repos/$REPO/contents/$file" --input payload.json --silent
+          done
